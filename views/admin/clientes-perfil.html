@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-06: Perfil de Cliente | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        :root {
+            --ac-gold: #ffc107;
+            --ac-black: #000;
+        }
+        body {
+            background-color: var(--ac-black) !important;
+            color: #fff;
+            padding: 60px;
+        }
+        .info-label {
+            color: var(--ac-gold);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+        .highlight-box {
+            color: var(--ac-gold);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--ac-gold);
+            color: var(--ac-gold);
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-outline-gold:hover {
+            background: rgba(255, 193, 7, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="clientes-lista.html" style="color: #888; text-decoration: none; display: inline-block; margin-bottom: 20px; font-weight: bold; transition: color 0.3s;" onmouseover="this.style.color='#ffc107'" onmouseout="this.style.color='#888'">
+            &larr; Volver a la lista
+        </a>
+        <h1 style="color: var(--ac-gold); font-size: 3.5rem; margin-bottom: 10px;">Perfil de cliente</h1>
+        <h2 style="font-size: 2.5rem; margin-bottom: 50px;">Ricardo Mendoza</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="info-label">DNI</div>
+                <div class="info-value">45678902</div>
+
+                <div class="info-label">Email</div>
+                <div class="info-value">ricardo@ejemplo.com</div>
+
+                <div class="info-label">Teléfono</div>
+                <div class="info-value">+123456789</div>
+
+                <div class="info-label">Estado</div>
+                <div class="info-value">Activo</div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-label">Saldo disponible</div>
+                <div class="info-value highlight-box">$5.000,00</div>
+
+                <div class="info-label">Segmento</div>
+                <div class="info-value highlight-box">VIP</div>
+
+                <div class="info-label">Fecha de registro</div>
+                <div class="info-value">20 de abril de 2024</div>
+
+                <div class="info-label">Última actualización</div>
+                <div class="info-value">25 de abril de 2024</div>
+            </div>
+        </div>
+
+        <div class="mt-5 d-flex flex-wrap gap-3">
+    <a href="clientes-editar.html" class="btn-gold" style="width: auto; padding: 12px 40px; text-decoration: none;">
+        <i class="bi bi-pencil"></i> Editar
+    </a>
+
+    <a href="clientes-transacciones.html" class="btn-outline-gold" style="text-decoration: none;">
+        <i class="bi bi-cash-stack"></i> Ver Transacciones
+    </a>
+
+    <a href="clientes-desactivar.html" class="btn-outline-gold" style="border-color: #dc3545; color: #dc3545; text-decoration: none;">
+        <i class="bi bi-person-x"></i> Desactivar
+    </a>
+</div>
+
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

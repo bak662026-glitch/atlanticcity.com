@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-35: Mis Notificaciones | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        .notification-item {
+            border-left: 4px solid transparent;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .notification-item.unread {
+            background-color: rgba(197, 160, 89, 0.08);
+            border-left-color: var(--ac-gold);
+        }
+        .notification-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .dot-unread {
+            height: 10px;
+            width: 10px;
+            background-color: var(--ac-gold);
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-gold fw-bold" href="home.html">ATLANTIC CITY</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Inicio</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link active position-relative" href="#">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge rounded-pill bg-danger">2</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <h2 class="mb-0">Notificaciones</h2>
+                        <p class="text-secondary small mb-0">Mantente al tanto de tu actividad (RF35)</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-gold" onclick="marcarTodoLeido()">
+                        Marcar todas como leídas
+                    </button>
+                </div>
+
+                <div class="card bg-dark border-secondary overflow-hidden">
+                    <div id="notificationList" class="list-group list-group-flush">
+                        
+                        <div class="list-group-item bg-dark text-white border-secondary notification-item unread p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="icon-box bg-danger bg-opacity-10 text-danger p-2 rounded me-3">
+                                    <i class="bi bi-wallet-fill fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1 text-white fw-bold">¡Atención! Saldo Bajo</h6>
+                                        <small class="text-secondary">Hace 10 min</small>
+                                    </div>
+                                    <p class="small text-secondary mb-0">Tu saldo actual es de S/ 5.00. Realiza una recarga para seguir disfrutando de nuestros juegos.</p>
+                                </div>
+                                <div class="ms-3"><span class="dot-unread"></span></div>
+                            </div>
+                        </div>
+
+                        <div class="list-group-item bg-dark text-white border-secondary notification-item unread p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="icon-box bg-info bg-opacity-10 text-info p-2 rounded me-3">
+                                    <i class="bi bi-headset fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1 text-white fw-bold">Actualización de Reclamo</h6>
+                                        <small class="text-secondary">Hace 2 horas</small>
+                                    </div>
+                                    <p class="small text-secondary mb-0">El ticket <strong>#AC-77420</strong> ha sido respondido por un asesor. Haz clic para ver el detalle.</p>
+                                </div>
+                                <div class="ms-3"><span class="dot-unread"></span></div>
+                            </div>
+                        </div>
+
+                        <div class="list-group-item bg-dark text-white border-secondary notification-item p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="icon-box bg-warning bg-opacity-10 text-warning p-2 rounded me-3">
+                                    <i class="bi bi-gift-fill fs-4"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1 text-white-50">Nueva Promoción Disponible</h6>
+                                        <small class="text-secondary">Ayer</small>
+                                    </div>
+                                    <p class="small text-muted mb-0">¡Felicidades! Se te ha asignado el bono "Semana Santa Gold". Tienes 48 horas para canjearlo.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-link text-secondary text-decoration-none small">Ver notificaciones antiguas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function marcarTodoLeido() {
+            const items = document.querySelectorAll('.notification-item');
+            const dots = document.querySelectorAll('.dot-unread');
+            
+            items.forEach(item => item.classList.remove('unread'));
+            dots.forEach(dot => dot.style.display = 'none');
+            
+            // Actualizar badge del navbar
+            document.querySelector('.badge').innerText = '0';
+            document.querySelector('.badge').classList.add('d-none');
+        }
+    </script>
+</body>
+</html>

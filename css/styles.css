@@ -1,0 +1,202 @@
+/* Colores Identitarios Atlantic City */
+/* css/styles.css */
+
+:root {
+    --ac-black: #000000;
+    --ac-white: #FFFFFF;
+    --ac-gold: #C5A059;
+    --ac-yellow: #FFD700;
+
+    /* Tonos oscuros para estructurar el diseño sin dejar de lado el negro */
+    --ac-dark-gray: #111111;
+    --ac-light-gray: #333333;
+
+    --ac-text-light: var(--ac-white);
+    --ac-gold-hover: var(--ac-yellow);
+}
+
+/* Clases utilitarias de texto para los nuevos colores */
+.text-gold {
+    color: var(--ac-gold) !important;
+}
+
+.text-yellow {
+    color: var(--ac-yellow) !important;
+}
+
+body {
+    background-color: var(--ac-black);
+    color: var(--ac-text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar Estilos */
+.sidebar {
+    background-color: var(--ac-dark-gray);
+    min-height: 100vh;
+    border-right: 1px solid var(--ac-light-gray);
+}
+
+.sidebar .nav-link {
+    color: var(--ac-text-light);
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: var(--ac-gold);
+    color: black !important;
+    font-weight: 600;
+}
+
+.sidebar .nav-link i {
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+/* Main Content */
+.main-content {
+    background-color: var(--ac-black);
+    padding: 20px;
+}
+
+/* Tarjetas de KPIs (Cards) */
+.card-kpi {
+    background-color: var(--ac-dark-gray);
+    border: 1px solid var(--ac-light-gray);
+    border-radius: 10px;
+    transition: transform 0.2s;
+}
+
+.card-kpi:hover {
+    transform: translateY(-5px);
+    border-color: var(--ac-gold);
+}
+
+.card-kpi .card-title {
+    color: #A0A0A0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-kpi .kpi-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.card-kpi .icon-box {
+    background-color: var(--ac-light-gray);
+    color: var(--ac-gold);
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Gráficos */
+.card-chart {
+    background-color: var(--ac-dark-gray);
+    border: 1px solid var(--ac-light-gray);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* Esta es la clase que deben tener sus botones en el HTML */
+.btn-primary-ac {
+    background-color: var(--ac-gold) !important;
+    border: 1px solid var(--ac-gold) !important;
+    color: #000000 !important;
+    /* Texto negro para que se lea sobre el dorado */
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    /* Para que ocupe todo el ancho en el login */
+}
+
+/* Efecto cuando pasas el mouse por encima */
+.btn-primary-ac:hover {
+    background-color: var(--ac-gold-hover) !important;
+    border-color: var(--ac-gold-hover) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Estilo para los inputs del login para que combinen */
+.form-control:focus {
+    border-color: var(--ac-gold) !important;
+    box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.25) !important;
+}
+
+/* --- BOTÓN AMARILLO TIPO PROTOTIPO --- */
+.btn-gold {
+    background-color: #ffc107 !important;
+    /* Amarillo vibrante de la captura */
+    color: #000000 !important;
+    /* Texto negro para contraste total */
+    border: none !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    padding: 14px 20px !important;
+    border-radius: 8px !important;
+    width: 100%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.btn-gold:hover {
+    background-color: #e0a800 !important;
+    /* Un poco más oscuro al pasar el mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 193, 7, 0.2);
+}
+
+/* Ajuste para que los inputs no tengan bordes azules */
+.form-control {
+    background-color: #0a0a0a !important;
+    border: 1px solid #333 !important;
+    color: white !important;
+}
+
+.form-control:focus {
+    border-color: #ffc107 !important;
+    box-shadow: none !important;
+}
+
+.sidebar {
+    width: 280px;
+    background-color: #000;
+    border-right: 1px solid rgba(255, 193, 7, 0.2);
+    min-height: 100vh;
+}
+
+.sidebar .nav-link {
+    color: #888;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #ffc107 !important;
+}
+
+.sidebar i {
+    font-size: 1.2rem;
+}

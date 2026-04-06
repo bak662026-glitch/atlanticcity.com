@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-12: Gestión de Promociones | Atlantic City Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="bg-black text-white">
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block sidebar p-3">
+            <div class="text-center mb-4">
+                <h5 class="text-gold">ATLANTIC CITY</h5>
+                <small class="text-secondary">Panel Administrativo</small>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="clientes-lista.html"><i class="bi bi-people"></i> Clientes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-gift"></i> Promociones</a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i> Reclamos</a></li>
+            </ul>
+        </nav>
+
+        <main class="col-md-10 ms-sm-auto p-4">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+                <div>
+                    <h2 class="mb-0">Módulo de Promociones</h2>
+                    <p class="text-secondary small mb-0">Configuración de reglas y asignación automática (RF11, RF12)</p>
+                </div>
+                <button class="btn btn-primary-ac" data-bs-toggle="modal" data-bs-target="#modalNuevaPromo">
+                    <i class="bi bi-plus-circle"></i> Crear Nueva Promoción
+                </button>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-12">
+                    <div class="card bg-dark border-secondary">
+                        <div class="card-header bg-dark border-secondary">
+                            <h5 class="mb-0 text-gold"><i class="bi bi-list-stars me-2"></i> Listado de Promociones</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0">
+                                <thead class="text-secondary small">
+                                    <tr>
+                                        <th>CÓDIGO</th>
+                                        <th>NOMBRE DE PROMO</th>
+                                        <th>TIPO / VALOR</th>
+                                        <th>CRITERIO DE SEGMENTO</th>
+                                        <th>VIGENCIA</th>
+                                        <th>ESTADO</th>
+                                        <th class="text-center">ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="text-secondary">PR-001</span></td>
+                                        <td><strong>Bono de Bienvenida</strong></td>
+                                        <td>Bono / S/ 50.00</td>
+                                        <td><span class="badge bg-info">Nuevo</span></td>
+                                        <td>Indefinida</td>
+                                        <td><span class="badge bg-success">Activa</span></td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-light"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="text-secondary">PR-002</span></td>
+                                        <td><strong>Recarga VIP Gold</strong></td>
+                                        <td>Multiplicador x2</td>
+                                        <td><span class="badge bg-warning text-dark">VIP Gold</span></td>
+                                        <td>31/12/2026</td>
+                                        <td><span class="badge bg-success">Activa</span></td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-light"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="modalNuevaPromo" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark border-gold">
+            <div class="modal-header border-secondary text-center">
+                <h5 class="modal-title text-gold w-100">Configurar Regla de Promoción</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="formPromo" class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label small text-secondary">Nombre de la Promoción</label>
+                        <input type="text" class="form-control bg-black text-white border-secondary" placeholder="Ej: Bono Fidelidad Abril" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small text-secondary">Código Interno</label>
+                        <input type="text" class="form-control bg-black text-white border-secondary" placeholder="AC-XXXX" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary">Tipo de Beneficio</label>
+                        <select class="form-select bg-black text-white border-secondary">
+                            <option>Bono de Saldo Directo</option>
+                            <option>Porcentaje de Recarga (%)</option>
+                            <option>Jugadas Gratuitas</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary">Valor del Beneficio</label>
+                        <input type="number" class="form-control bg-black text-white border-secondary" placeholder="0.00">
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card bg-black border-secondary p-3">
+                            <h6 class="small text-gold mb-3"><i class="bi bi-funnel"></i> Reglas de Asignación Automática</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <label class="form-label x-small text-muted">Segmento Objetivo</label>
+                                    <select class="form-select form-select-sm bg-dark text-white border-secondary">
+                                        <option>Todos</option>
+                                        <option>VIP Gold</option>
+                                        <option>Frecuente Silver</option>
+                                        <option>Nuevos Registros</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label x-small text-muted">Gasto Acumulado Mínimo (RF09)</label>
+                                    <input type="number" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="S/ 0.00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary">Fecha Inicio</label>
+                        <input type="date" class="form-control bg-black text-white border-secondary">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-secondary">Fecha Expiración</label>
+                        <input type="date" class="form-control bg-black text-white border-secondary">
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary-ac px-5">PUBLICAR PROMOCIÓN</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

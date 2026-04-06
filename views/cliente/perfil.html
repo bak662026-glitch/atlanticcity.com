@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-26: Mi Perfil | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        body { background-color: #000; color: #fff; }
+        
+        .profile-card {
+            background-color: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .user-avatar-large {
+            width: 100px;
+            height: 100px;
+            background-color: #ffc107;
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .segment-badge {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .info-group {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 15px;
+        }
+
+        .info-label {
+            color: #888;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .btn-logout-client {
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-logout-client:hover { color: #ff4d5e; }
+    </style>
+</head>
+<body>
+
+    <nav class="client-nav" style="background-color: #0a0a0a; border-bottom: 2px solid #ffc107; padding: 15px 0;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="home.html" class="text-decoration-none d-flex align-items-center">
+                <div style="border: 2px solid #ffc107; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #ffc107; font-weight: bold; margin-right: 10px;">A</div>
+                <span style="color: #ffc107; font-weight: bold; font-size: 1.2rem;">Atlantic City</span>
+            </a>
+            <a href="home.html" class="btn btn-outline-warning btn-sm"><i class="bi bi-house"></i> Volver al Inicio</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="profile-card text-center">
+                    <div class="user-avatar-large">J</div>
+                    <h2 class="mb-1">Juan Gonzales</h2>
+                    <span class="segment-badge">Cliente VIP Platinum</span>
+                    
+                    <div class="row text-start mt-5">
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <p class="info-label">Documento de Identidad (DNI)</p>
+                                <p class="info-value">09861457</p>
+                            </div>
+                            <div class="info-group">
+                                <p class="info-label">Correo Electrónico</p>
+                                <p class="info-value">juan@ejemplo.com</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <p class="info-label">Teléfono de Contacto</p>
+                                <p class="info-value">+51 987 654 321</p>
+                            </div>
+                            <div class="info-group">
+                                <p class="info-label">Fecha de Registro</p>
+                                <p class="info-value">12 de Enero, 2024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div style="background: #111; padding: 20px; border-radius: 15px;">
+                                <p class="info-label">Saldo en Cuenta</p>
+                                <p class="info-value text-warning" style="font-size: 1.5rem;">$5,420.00</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="background: #111; padding: 20px; border-radius: 15px;">
+                                <p class="info-label">Puntos acumulados</p>
+                                <p class="info-value text-warning" style="font-size: 1.5rem;">1,250 pts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top border-secondary">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="transacciones.html" class="btn btn-link text-warning text-decoration-none">
+                                <i class="bi bi-clock-history"></i> Ver mi historial de apuestas
+                            </a>
+                            <a href="../../index.html" class="btn-logout-client">
+                                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

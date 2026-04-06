@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-16: Gestión de Reclamos | Atlantic City Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="bg-black text-white">
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block sidebar p-3">
+            <div class="text-center mb-4">
+                <h5 class="text-gold">ATLANTIC CITY</h5>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="clientes-lista.html"><i class="bi bi-people"></i> Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="promociones.html"><i class="bi bi-gift"></i> Promociones</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-headset"></i> Reclamos</a></li>
+            </ul>
+        </nav>
+
+        <main class="col-md-10 ms-sm-auto p-4">
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
+                <div>
+                    <h2 class="mb-0">Atención al Cliente</h2>
+                    <p class="text-secondary small mb-0">Gestión de tickets y soporte técnico (RF15, RF16)</p>
+                </div>
+                <div class="badge bg-danger p-2">14 Tickets Pendientes</div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <select class="form-select bg-dark text-white border-secondary">
+                        <option value="">Todos los Estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="proceso">En Proceso</option>
+                        <option value="resuelto">Resuelto</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select bg-dark text-white border-secondary">
+                        <option value="">Prioridad</option>
+                        <option value="alta">Alta (Crítica)</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="Buscar por número de ticket o cliente...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark border-secondary">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead class="text-secondary small">
+                            <tr>
+                                <th>TICKET</th>
+                                <th>CLIENTE</th>
+                                <th>CATEGORÍA</th>
+                                <th>FECHA</th>
+                                <th>ESTADO (RF16)</th>
+                                <th class="text-center">ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="text-gold fw-bold">#AC-77420</span></td>
+                                <td>Juan Pérez<br><small class="text-muted">VIP Gold</small></td>
+                                <td>Billetera / Saldo</td>
+                                <td>02/04/2026</td>
+                                <td><span class="badge bg-warning text-dark">En Proceso</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-primary-ac" data-bs-toggle="modal" data-bs-target="#modalResolver">
+                                        Gestionar
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="text-gold fw-bold">#AC-88123</span></td>
+                                <td>Ana López<br><small class="text-muted">Nuevo</small></td>
+                                <td>Acceso / Sesión</td>
+                                <td>01/04/2026</td>
+                                <td><span class="badge bg-danger">Pendiente</span></td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-primary-ac" data-bs-toggle="modal" data-bs-target="#modalResolver">
+                                        Gestionar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="modalResolver" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark border-gold">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-gold">Resolución de Ticket #AC-77420</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row">
+                    <div class="col-md-6 border-end border-secondary">
+                        <h6 class="text-gold small mb-3 text-uppercase">Detalle del Cliente</h6>
+                        <p class="mb-1"><strong>Descripción:</strong></p>
+                        <p class="small text-secondary">"Realicé una recarga de S/ 100 hace 2 horas vía Yape y aún no se refleja en mi saldo disponible."</p>
+                        <hr class="border-secondary">
+                        <p class="mb-1"><strong>Historial de Atenciones (RF17):</strong></p>
+                        <ul class="small text-muted list-unstyled">
+                            <li><i class="bi bi-clock"></i> 02/04 15:20 - Ticket Creado</li>
+                            <li><i class="bi bi-person"></i> 02/04 16:00 - Asignado a Operador</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-gold small mb-3 text-uppercase">Acción Administrativa</h6>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label small text-secondary">Cambiar Estado (RF16)</label>
+                                <select class="form-select bg-black text-white border-secondary">
+                                    <option value="proceso">En Proceso</option>
+                                    <option value="resuelto">Resuelto</option>
+                                    <option value="rechazado">Rechazado</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-secondary">Comentario de Resolución</label>
+                                <textarea class="form-control bg-black text-white border-secondary" rows="4" placeholder="Escriba la respuesta para el cliente..."></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-primary-ac">NOTIFICAR Y CERRAR</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

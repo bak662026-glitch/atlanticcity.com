@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-13: Gestionar Promoción | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        :root {
+            --ac-gold: #ffc107;
+            --ac-black: #000;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--ac-black) !important;
+            color: #fff;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 15px;
+        }
+
+        /* Estilos de Input Dark */
+        label {
+            color: var(--ac-gold);
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 500;
+        }
+        .form-control, .form-select, .form-textarea {
+            background-color: #0a0a0a !important;
+            border: 1px solid #333 !important;
+            color: #fff !important;
+            padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--ac-gold) !important;
+            box-shadow: 0 0 8px rgba(255, 193, 7, 0.2) !important;
+        }
+
+        .btn-gold {
+            background-color: var(--ac-gold) !important;
+            color: #000 !important;
+            font-weight: bold;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--ac-gold);
+            color: var(--ac-gold);
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 8px;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="mb-3">
+            <a href="promociones-lista.html" class="text-decoration-none small" style="color: #888;">
+                <i class="bi bi-arrow-left"></i> Volver al listado
+            </a>
+        </div>
+
+        <h1 class="text-center mb-5" style="color: var(--ac-gold); font-size: 2.2rem;">Configurar Promoción</h1>
+
+        <form id="promoForm">
+            <div class="mb-4">
+                <label for="promoNombre">Nombre de la campaña</label>
+                <input type="text" class="form-control" id="promoNombre" placeholder="Ej: Bono de Verano 2026" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="promoDesc">Descripción / Reglas</label>
+                <textarea class="form-control" id="promoDesc" rows="3" placeholder="Detalla los términos y condiciones..."></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label for="promoSegmento">Segmento objetivo</label>
+                    <select class="form-select" id="promoSegmento" required>
+                        <option value="Todos">Todos los clientes</option>
+                        <option value="VIP">Solo clientes VIP</option>
+                        <option value="Nuevos">Nuevos registros</option>
+                        <option value="Inactivos">Clientes inactivos</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="promoFecha">Fecha de fin</label>
+                    <input type="date" class="form-control" id="promoFecha" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="promoEstado">Estado de publicación</label>
+                <select class="form-select" id="promoEstado">
+                    <option value="Activa">Activa (Visible inmediatamente)</option>
+                    <option value="Borrador">Borrador (Oculta)</option>
+                </select>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-6">
+                    <button type="submit" class="btn-gold">GUARDAR CAMBIOS</button>
+                </div>
+                <div class="col-6">
+                    <a href="promociones-lista.html" class="btn-cancel">CANCELAR</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('promoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Lógica RF10: Persistencia de promociones
+            alert('¡Promoción guardada exitosamente!');
+            window.location.href = 'promociones-lista.html'; 
+        });
+    </script>
+
+</body>
+</html>

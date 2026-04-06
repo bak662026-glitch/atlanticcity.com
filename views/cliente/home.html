@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-24: Portal Atlantic City | Bienvenido</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        body { background-color: #000; color: #fff; font-family: sans-serif; }
+        .client-nav { background-color: #0a0a0a; border-bottom: 2px solid #ffc107; padding: 15px 0; }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            border: 1px solid #ffc107;
+            border-radius: 12px;
+            padding: 8px 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .balance-amount { color: #ffc107; font-weight: bold; font-size: 1.1rem; }
+
+        .hero-promo {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1596838132731-dd964a377e07?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            border-radius: 20px;
+            padding: 60px;
+            margin-top: 30px;
+            border: 1px solid #222;
+        }
+
+        .game-card {
+            background-color: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .game-card:hover { border-color: #ffc107; transform: translateY(-5px); }
+        
+        .btn-play {
+            background-color: #ffc107;
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="client-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div style="border: 2px solid #ffc107; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #ffc107; font-weight: bold; margin-right: 10px;">A</div>
+                <span style="color: #ffc107; font-weight: bold; font-size: 1.2rem;">Atlantic City</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-4">
+                <div class="balance-card">
+                    <span class="small text-secondary">SALDO TOTAL</span>
+                    <span class="balance-amount">$5,420.00</span>
+                    <a href="depositar.html" class="btn btn-sm btn-warning" title="Recargar Saldo">
+                        <i class="bi bi-plus-lg"></i>
+                    </a>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle fs-4"></i> Juan Gonzales
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li><a class="dropdown-item" href="perfil.html">Mi Perfil (P-26)</a></li>
+                        <li><a class="dropdown-item" href="transacciones.html">Mis Movimientos (P-27)</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="../../index.html">Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <div class="hero-promo">
+            <h1 class="display-5 fw-bold text-warning mb-3">¡Bono de Bienvenida!</h1>
+            <p class="fs-5 mb-4">Duplica tu primer depósito hasta $500. Solo por tiempo limitado.</p>
+            <a href="promociones.html" class="btn btn-warning btn-lg px-5 fw-bold">CANJEAR AHORA</a>
+        </div>
+
+        <div class="mt-5">
+            <h2 class="fw-bold mb-4"><i class="bi bi-star-fill text-warning"></i> Mis Servicios</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <div style="height: 160px; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-controller text-warning fs-1"></i>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="m-0">Slots Premium</h5>
+                            <p class="small text-secondary">Jackpots acumulados</p>
+                        </div>
+                        <a href="#" class="btn-play">JUGAR</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <div style="height: 160px; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-gift text-warning fs-1"></i>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="m-0">Mis Bonos</h5>
+                            <p class="small text-secondary">Tienes 2 bonos listos</p>
+                        </div>
+                        <a href="promociones.html" class="btn-play" style="background-color: transparent; border: 1px solid #ffc107; color: #ffc107;">VER BONOS</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <div style="height: 160px; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-wallet2 text-warning fs-1"></i>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="m-0">Billetera</h5>
+                            <p class="small text-secondary">Recargas y Retiros</p>
+                        </div>
+                        <a href="depositar.html" class="btn-play">DEPOSITAR</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="game-card">
+                        <div style="height: 160px; background: #1a1a1a; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-headset text-warning fs-1"></i>
+                        </div>
+                        <div class="p-3 text-center">
+                            <h5 class="m-0">Soporte 24/7</h5>
+                            <p class="small text-secondary">¿Necesitas ayuda?</p>
+                        </div>
+                        <a href="reclamos.html" class="btn-play">CONTACTAR</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-25: Únete a Atlantic City | Registro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        body { height: 100vh; overflow: hidden; }
+        .bg-registration {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .form-container {
+            background-color: var(--ac-dark-gray);
+            overflow-y: auto;
+        }
+        .form-control:focus {
+            border-color: var(--ac-gold);
+            box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+<div class="container-fluid h-100">
+    <div class="row h-100">
+        <div class="col-lg-6 d-none d-lg-flex bg-registration align-items-center justify-content-center">
+            <div class="text-center p-5">
+                <img src="https://via.placeholder.com/250x80?text=Atlantic+City" alt="Logo" class="mb-4">
+                <h1 class="display-4 fw-bold text-gold">Vive la Experiencia</h1>
+                <p class="fs-5 text-white">Únete al club más exclusivo y disfruta de beneficios personalizados desde tu primera sesión.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12 form-container d-flex align-items-center p-4 p-md-5">
+            <div class="w-100 mx-auto" style="max-width: 500px;">
+                <div class="mb-4">
+                    <a href="../../index.html" class="text-gold text-decoration-none small"><i class="bi bi-arrow-left"></i> Volver al Login</a>
+                    <h2 class="mt-3">Crear Nueva Cuenta</h2>
+                    <p class="text-secondary">Completa tus datos para empezar (RF01)</p>
+                </div>
+
+                <form id="registroForm" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small">Nombre</label>
+                        <input type="text" class="form-control bg-black text-white border-secondary" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small">Apellido</label>
+                        <input type="text" class="form-control bg-black text-white border-secondary" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small">Correo Electrónico</label>
+                        <input type="email" class="form-control bg-black text-white border-secondary" placeholder="ejemplo@atlanticcity.com.pe" required>
+                        <div class="form-text text-muted">Se recomienda usar su correo institucional.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small">Teléfono / WhatsApp</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-secondary">+51</span>
+                            <input type="tel" class="form-control bg-black text-white border-secondary" placeholder="999888777" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small">Contraseña</label>
+                        <input type="password" id="pass1" class="form-control bg-black text-white border-secondary" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small">Confirmar Contraseña</label>
+                        <input type="password" id="pass2" class="form-control bg-black text-white border-secondary" required>
+                    </div>
+
+                    <div class="col-12 my-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label small text-secondary" for="terms">
+                                Acepto los términos y condiciones de privacidad y manejo de datos.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-ac w-100 py-2">
+                            REGISTRARME AHORA
+                        </button>
+                    </div>
+                </form>
+
+                <p class="text-center mt-4 small text-secondary">
+                    ¿Ya tienes una cuenta? <a href="../../index.html" class="text-gold text-decoration-none">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Lógica básica de validación para el examen
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const p1 = document.getElementById('pass1').value;
+        const p2 = document.getElementById('pass2').value;
+
+        if(p1 !== p2) {
+            alert("Las contraseñas no coinciden. Por favor verifique.");
+            return;
+        }
+
+        alert("¡Registro Exitoso! Ahora puede iniciar sesión.");
+        window.location.href = '../../index.html';
+    });
+</script>
+</body>
+</html>

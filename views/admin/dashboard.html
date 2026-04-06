@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-21: Dashboard Administrativo | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        .admin-layout { display: flex; min-height: 100vh; background-color: #000; }
+        .sidebar { width: 280px; background-color: #000; border-right: 1px solid rgba(255, 193, 7, 0.2); padding: 2rem; }
+        .sidebar .nav-link { color: #888; padding: 0.8rem 0; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .sidebar .nav-link.active { color: #ffc107 !important; }
+        
+        .main-content { flex-grow: 1; padding: 40px; color: #fff; }
+        
+        /* Tarjetas de Indicadores (KPIs) */
+        .kpi-card {
+            background-color: #050505;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+        .kpi-card:hover { border-color: #ffc107; transform: translateY(-5px); }
+        .kpi-title { color: #888; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .kpi-value { color: #ffc107; font-size: 2rem; font-weight: bold; margin: 10px 0; }
+        .kpi-trend { font-size: 0.85rem; }
+        
+        /* Contenedor de Gráfico Simulado */
+        .chart-placeholder {
+            background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+            border: 1px solid #222;
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <nav class="sidebar">
+            <div class="logo-container mb-5">
+                <div class="logo-circle" style="border: 2px solid #ffc107; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; color: #ffc107; font-weight: bold; margin-bottom: 10px;">A</div>
+                <p style="color: #ffc107; font-weight: bold; margin: 0;">Atlantic City</p>
+            </div>
+            <ul class="nav flex-column gap-2">
+                <li class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard (P-21)</a></li>
+                <li class="nav-item"><a class="nav-link" href="usuarios-lista.html"><i class="bi bi-person-gear"></i> Usuarios (P-03)</a></li>
+                <li class="nav-item"><a class="nav-link" href="clientes-lista.html"><i class="bi bi-people"></i> Clientes (P-05)</a></li>
+                <li class="nav-item"><a class="nav-link" href="promociones-lista.html"><i class="bi bi-gift"></i> Promociones (P-12)</a></li>
+                <li class="nav-item mt-5"><a class="nav-link text-danger" href="../../index.html"><i class="bi bi-box-arrow-left"></i> Salir</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 style="color: #ffc107; font-size: 2.5rem; margin: 0;">Dashboard</h1>
+                    <p class="text-secondary">Bienvenido, Administrador. Aquí el resumen de hoy.</p>
+                </div>
+                <button class="btn btn-outline-warning btn-sm"><i class="bi bi-download"></i> Descargar Reporte</button>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <p class="kpi-title">Ingresos Totales</p>
+                        <p class="kpi-value">$45,280</p>
+                        <span class="kpi-trend text-success"><i class="bi bi-graph-up"></i> +12% vs ayer</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <p class="kpi-title">Clientes Activos</p>
+                        <p class="kpi-value">1,240</p>
+                        <span class="kpi-trend text-success"><i class="bi bi-graph-up"></i> +5% este mes</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <p class="kpi-title">Promociones Vigentes</p>
+                        <p class="kpi-value">8</p>
+                        <span class="kpi-trend text-warning">3 por expirar</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <p class="kpi-title">Tickets Pendientes</p>
+                        <p class="kpi-value">14</p>
+                        <span class="kpi-trend text-danger">Revisión requerida</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="kpi-card">
+                        <p class="kpi-title mb-4">Volumen de Apuestas (Últimos 7 días)</p>
+                        <div class="chart-placeholder">
+                            <span class="text-secondary text-uppercase" style="font-size: 0.7rem;">[ Gráfico de Líneas - Apuestas vs Tiempo ]</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="kpi-card">
+                        <p class="kpi-title mb-4">Distribución de Segmentos</p>
+                        <div class="chart-placeholder">
+                             <span class="text-secondary text-uppercase" style="font-size: 0.7rem;">[ Gráfico Circular - VIP / Nuevo / Regular ]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

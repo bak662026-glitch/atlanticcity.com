@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-09: Historial de Transacciones | Atlantic City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            background-color: #000;
+        }
+        
+        /* Sidebar Consistente */
+        .sidebar {
+            width: 280px;
+            background-color: #000;
+            border-right: 1px solid rgba(255, 193, 7, 0.2);
+            padding: 2rem;
+        }
+        .sidebar .nav-link {
+            color: #888;
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .sidebar .nav-link.active { color: #ffc107 !important; }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+        }
+
+        /* Tabla de Transacciones */
+        .table-custom {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        .table-custom th {
+            color: #ffc107;
+            border-bottom: 1px solid #333;
+            padding: 12px;
+            text-align: left;
+        }
+        .table-custom td {
+            padding: 15px 12px;
+            background-color: #050505;
+            color: #fff;
+            border-bottom: 1px solid #111;
+        }
+
+        /* Colores de Transacción */
+        .txt-deposit { color: #28a745; font-weight: bold; } /* Verde para ingresos */
+        .txt-withdraw { color: #dc3545; font-weight: bold; } /* Rojo para egresos */
+        .txt-bet { color: #ffc107; } /* Amarillo para apuestas */
+
+        .back-link {
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .back-link:hover { color: #ffc107; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <nav class="sidebar">
+            <div class="logo-container mb-5 text-center">
+                <div class="logo-circle" style="border: 2px solid #ffc107; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; color: #ffc107; font-weight: bold; margin: 0 auto 10px;">A</div>
+                <p style="color: #ffc107; font-weight: bold; margin: 0;">Atlantic City</p>
+            </div>
+            <ul class="nav flex-column gap-2">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="usuarios-lista.html"><i class="bi bi-person-gear"></i> Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link active" href="clientes-lista.html"><i class="bi bi-people"></i> Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="promociones-lista.html"><i class="bi bi-gift"></i> Promociones</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <a href="clientes-perfil.html" class="back-link"><i class="bi bi-arrow-left"></i> Volver al perfil</a>
+            
+            <h1 style="color: #ffc107; font-size: 2.5rem; margin-bottom: 10px;">Historial de Transacciones</h1>
+            <p style="color: #888; margin-bottom: 40px;">Cliente: <strong>Ricardo Mendoza</strong> | DNI: 45678902</p>
+
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Tipo de Operación</th>
+                        <th>Descripción</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>02/04/2026 14:30</td>
+                        <td class="txt-deposit">Depósito</td>
+                        <td>Recarga vía Visa *1234</td>
+                        <td class="txt-deposit">+$200.00</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>01/04/2026 22:15</td>
+                        <td class="txt-bet">Apuesta</td>
+                        <td>Ruleta Americana - Mesa 04</td>
+                        <td class="txt-bet">-$50.00</td>
+                        <td>Procesado</td>
+                    </tr>
+                    <tr>
+                        <td>30/03/2026 10:00</td>
+                        <td class="txt-withdraw">Retiro</td>
+                        <td>Transferencia Bancaria</td>
+                        <td class="txt-withdraw">-$1,000.00</td>
+                        <td>Pendiente</td>
+                    </tr>
+                    <tr>
+                        <td>28/03/2026 19:45</td>
+                        <td class="txt-deposit">Bono</td>
+                        <td>Promoción Bienvenida (P-12)</td>
+                        <td class="txt-deposit">+$100.00</td>
+                        <td>Completado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
